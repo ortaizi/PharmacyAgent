@@ -1,0 +1,106 @@
+:root {
+  /* ── Modern Apothecary palette ───────────────────────────── */
+  --paper: #efe9dc;          /* warm cream paper           */
+  --paper-2: #e7dfce;        /* deeper paper for depth     */
+  --surface: #fbf8f1;        /* card surface               */
+  --surface-raised: #ffffff;
+  --ink: #15281f;            /* deep green-black text      */
+  --ink-soft: #4a5b51;       /* muted body text            */
+  --ink-faint: #8a978d;      /* captions, placeholders     */
+
+  --green: #145c43;          /* apothecary green (primary) */
+  --green-deep: #0d4231;
+  --green-bright: #1f8a63;
+  --mint: #cfe8d8;           /* soft mint surface          */
+  --mint-line: #b6d6c2;
+
+  --amber: #c98a2b;          /* warm gold accent           */
+  --amber-soft: #e9c98b;
+  --danger: #b4452f;
+
+  --line: rgba(20, 40, 31, 0.10);
+  --line-strong: rgba(20, 40, 31, 0.16);
+  --shadow-sm: 0 1px 2px rgba(20, 40, 31, 0.06);
+  --shadow-md: 0 14px 40px -18px rgba(20, 40, 31, 0.35);
+  --shadow-lg: 0 40px 90px -40px rgba(13, 66, 49, 0.55);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  font-family: var(--font-body);
+  line-height: 1.55;
+  font-weight: 400;
+  color-scheme: light;
+  color: var(--ink);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  font-weight: 600;
+  color: var(--green-bright);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--green-deep);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* layered atmosphere: soft herbal light pools + paper grain */
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(31, 138, 99, 0.20), transparent 60%),
+    radial-gradient(760px 520px at 92% 4%, rgba(201, 138, 43, 0.14), transparent 58%),
+    radial-gradient(1100px 720px at 70% 110%, rgba(20, 92, 67, 0.16), transparent 60%);
+  overflow: hidden;
+}
+
+/* fine paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--surface);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 92, 67, 0.22);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 92, 67, 0.4);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
